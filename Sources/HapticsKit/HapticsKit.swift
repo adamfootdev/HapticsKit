@@ -83,42 +83,27 @@ public final class HapticsKit {
     // MARK: - Actions
 
     #if os(iOS)
-    /// Plays the specified notification haptic feedback type.
-    /// - Parameter type: The notification haptic feedback to play.
-    public func performNotification(
-        _ type: UINotificationFeedbackGenerator.FeedbackType
-    ) {
+    /// Plays the specified haptic feedback.
+    /// - Parameter hapticType: The haptic feedback type to play.
+    public func perform(_ hapticType: HapticType) {
         if checkHapticFeedbackEnabled() {
-            UINotificationFeedbackGenerator().notificationOccurred(type)
-        }
-    }
-
-    /// Plays the specified impact haptic feedback style at the specified intensity level.
-    /// - Parameters:
-    ///   - style: The impact haptic feedback style to play. Defaults to medium.
-    ///   - intensity: The intensity at which to play the impact haptic feedback. Defaults to 100%.
-    public func performImpact(
-        _ style: UIImpactFeedbackGenerator.FeedbackStyle = .medium,
-        at intensity: CGFloat = 1.0
-    ) {
-        if checkHapticFeedbackEnabled() {
-            UIImpactFeedbackGenerator(style: style).impactOccurred(intensity: intensity)
-        }
-    }
-
-    /// Plays a selection haptic feedback.
-    public func performSelection() {
-        if checkHapticFeedbackEnabled() {
-            UISelectionFeedbackGenerator().selectionChanged()
+            switch hapticType {
+            case .impact(let style, let intensity):
+                UIImpactFeedbackGenerator(style: style).impactOccurred(intensity: intensity)
+            case .notification(let type):
+                UINotificationFeedbackGenerator().notificationOccurred(type)
+            case .selection:
+                UISelectionFeedbackGenerator().selectionChanged()
+            }
         }
     }
 
     #elseif os(watchOS)
     /// Plays the specified haptic feedback.
-    /// - Parameter haptic: The haptic feedback type to play.
-    public func perform(_ haptic: WKHapticType) {
+    /// - Parameter hapticType: The haptic feedback type to play.
+    public func perform(_ hapticType: WKHapticType) {
         if checkHapticFeedbackEnabled() {
-            WKInterfaceDevice.current().play(haptic)
+            WKInterfaceDevice.current().play(hapticType)
         }
     }
     #endif

@@ -76,11 +76,11 @@ HapticsKit.shared
 On iOS, the following methods can be called to perform haptic feedback:
 
 ```swift
-HapticsKit.shared.performNotification(.success) // .success, .warning, .error
+HapticsKit.shared.perform(.notification(.success)) // .success, .warning, .error
 
-HapticsKit.shared.performImpact(.medium, at: 1.0) // .light, .medium, .heavy, .soft, .rigid; 0...1
+HapticsKit.shared.perform(.impact(.medium, intensity: 1.0)) // .light, .medium, .heavy, .soft, .rigid; 0...1
 
-HapticsKit.shared.performSelection()
+HapticsKit.shared.perform(.selection)
 ```
 
 On watchOS, the following method can be called to perform haptic feedback:
