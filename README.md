@@ -16,6 +16,7 @@ HapticsKit is available on all Apple platforms but is only functional on devices
     - [AboutKit](https://github.com/adamfootdev/AboutKit)
     - [FeaturesKit](https://github.com/adamfootdev/FeaturesKit)
     - [HelpKit](https://github.com/adamfootdev/HelpKit)
+    - [InAppPurchaseKit](https://github.com/adamfootdev/InAppPurchaseKit)
 
 ## Requirements
 
@@ -118,3 +119,7 @@ Add a features list screen to your app.
 ### [HelpKit](https://github.com/adamfootdev/HelpKit)
 
 Add a help screen to your app.
+
+### [InAppPurchaseKit](https://github.com/adamfootdev/InAppPurchaseKit)
+
+Add a subscription screen to your app.
